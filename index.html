@@ -167,6 +167,9 @@ body{
 .fotoph h3{font-size:15px;font-weight:800;color:#111;margin-bottom:6px;}
 .fotoph p{font-size:12.5px;color:#888;line-height:1.6;}
 
+.btn-big{display:block;margin-top:16px;padding:15px 20px;background:linear-gradient(135deg,#fd5068,#ff9166);color:#fff;font-size:15px;font-weight:800;border-radius:100px;text-align:center;text-decoration:none;box-shadow:0 4px 18px rgba(253,80,104,.35);}
+.btn-big:active{transform:scale(.97);}
+
 /* SWIPE OVERLAYS */
 .ov-like,.ov-nope{
   position:absolute;inset:0;
@@ -263,31 +266,34 @@ body{
       <button class="rebtn" id="rebtn">Powtórz od początku ↺</button>
     </div>
 
-    <!-- KARTA 7 -->
-    <div class="card" id="c6">
+    <!-- KARTA 1: ZDJĘCIA OD FOTOGRAFA (wierzchnia) -->
+    <div class="card" id="c1">
       <div class="card-hero" style="background:linear-gradient(135deg,#1a1a2e,#0f3460);">
         <span class="hemo">📸</span>
         <div class="cbadge">Fotografia</div>
+        <div class="clive"><span class="ldot"></span>Gotowe</div>
       </div>
       <div class="card-body">
-        <div class="ctitle">Zdjęcia od fotografa</div>
-        <div class="csub">Wkrótce się pojawią</div>
+        <div class="ctitle">Zdjęcia z naszego wesela</div>
+        <div class="csub">Już na Was czekają</div>
         <div class="fotoph">
           <div class="femo">📷</div>
-          <h3>Nasz fotograf pracuje nad każdym kadrem</h3>
-          <p>Dobre zdjęcia wymagają czasu i serca. Gdy będą gotowe, pojawią się właśnie tutaj — wróćcie za chwilę 🌿</p>
+          <h3>Nasz fotograf skończył pracę!</h3>
+          <p>Wszystkie zdjęcia z wesela czekają na Was na Dysku Google.</p>
+          <a class="btn-big" href="https://drive.google.com/drive/folders/1MYkPURIF54g_BL7M1N0FOq_NbIFmqwc1?usp=sharing" target="_blank" rel="noopener">Otwórz zdjęcia →</a>
         </div>
         <div class="tags">
           <span class="tag">Profesjonalna fotografia</span>
-          <span class="tag g">Wkrótce online</span>
+          <span class="tag g">Dysk Google</span>
         </div>
+        <p class="ctext" style="margin-top:12px;">Chcesz zobaczyć resztę? Swipuj dalej 👉</p>
       </div>
       <div class="ov-like"><div class="ov-lbl">LIKE</div></div>
       <div class="ov-nope"><div class="ov-lbl">NOPE</div></div>
     </div>
 
     <!-- KARTA 6 -->
-    <div class="card" id="c5">
+    <div class="card" id="c6">
       <div class="card-hero" style="background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffecd2);">
         <span class="hemo">🤳</span>
         <div class="cbadge">Galeria gości</div>
@@ -312,7 +318,7 @@ body{
     </div>
 
     <!-- KARTA 4 -->
-    <div class="card" id="c4">
+    <div class="card" id="c5">
       <div class="card-hero" style="background:linear-gradient(135deg,#43e97b,#38f9d7);">
         <span class="hemo">🗺️</span>
         <div class="cbadge">Mapa wesela</div>
@@ -348,7 +354,7 @@ body{
     </div>
 
     <!-- KARTA 3 -->
-    <div class="card" id="c3">
+    <div class="card" id="c4">
       <div class="card-hero" style="background:linear-gradient(135deg,#f093fb,#f5576c);">
         <span class="hemo">🎉</span>
         <div class="cbadge">Plan dnia</div>
@@ -396,7 +402,7 @@ body{
     </div>
 
     <!-- KARTA 2 -->
-    <div class="card" id="c2">
+    <div class="card" id="c3">
       <div class="card-hero" style="background:linear-gradient(135deg,#fd5068,#e8508a,#c44da8);">
         <span class="hemo">💘</span>
         <div class="cbadge">Nasza historia</div>
@@ -421,7 +427,7 @@ Od rozmów do spotkania w IKEA. Każde z nas szukało kanapy dla siebie. Razem o
     </div>
 
     <!-- KARTA 1 (wierzchnia) -->
-    <div class="card" id="c1">
+    <div class="card" id="c2">
       <div class="card-hero" style="background:linear-gradient(135deg,#fd5068,#e8508a,#8b5cf6);">
         <span id="ringani" class="hemo" style="display:inline-block;">💍</span>
         <div class="cbadge">Zaproszenie</div>
@@ -476,6 +482,7 @@ Od rozmów do spotkania w IKEA. Każde z nas szukało kanapy dla siebie. Razem o
   var cur = 1;         // indeks aktualnie wierzchniej karty
   var busy = false;    // czy trwa animacja (blokuje nowe gesty)
   var matchShown = false;
+  var MATCH_CARD = 2;  // karta zaproszenia (Tinder match)
 
   /* ---------- helpers ---------- */
   function el(id){ return document.getElementById(id); }
@@ -527,9 +534,9 @@ Od rozmów do spotkania w IKEA. Każde z nas szukało kanapy dla siebie. Razem o
     if(busy) return;
 
     /* Specjalny przypadek: pierwsza karta w prawo → match screen */
-    if(dir === 'right' && cur === 1 && !matchShown){
+    if(dir === 'right' && cur === MATCH_CARD && !matchShown){
       matchShown = true;
-      flyOut(card(1), 'right', function(){
+      flyOut(card(MATCH_CARD), 'right', function(){
         el('match').style.display = 'flex';
       });
       return;
@@ -742,12 +749,6 @@ Od rozmów do spotkania w IKEA. Każde z nas szukało kanapy dla siebie. Razem o
   /* ring float animation – handled by CSS .hemo */
 
   /* INIT */
-  // Przy pierwszej wizycie startujemy od karty 1 (zaproszenie).
-  // Przy każdej kolejnej wizycie startujemy od karty 5 (upload zdjęć).
-  var UPLOAD_CARD = 5;
-  var isReturn = localStorage.getItem('gw_visited') === '1';
-  localStorage.setItem('gw_visited', '1');
-  if (isReturn) { cur = UPLOAD_CARD; }
   setCounter();
   restack();
   attachDrag(card(cur));
